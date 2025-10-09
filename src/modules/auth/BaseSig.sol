@@ -354,7 +354,11 @@ library BaseSig {
 
           if (internalWeight >= internalThreshold) {
             weight += externalWeight;
+            bytes32 node = _leafForNested(internalRoot, internalThreshold, externalWeight);
+            root = root != bytes32(0) ? LibOptim.fkeccak256(root, node) : node;
           }
+          continue;
+        }
 
           bytes32 node = _leafForNested(internalRoot, internalThreshold, externalWeight);
           root = root != bytes32(0) ? LibOptim.fkeccak256(root, node) : node;
